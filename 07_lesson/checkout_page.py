@@ -8,6 +8,7 @@ class CheckoutPage:
         self.wait = WebDriverWait(driver, 20)
 
     def fill_form(self, first_name, last_name, zip_code):
+        self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "checkout_button"))).click()
         first_name_input = self.driver.find_element(By.ID, "first-name")
         last_name_input = self.driver.find_element(By.ID, "last-name")
         zip_code_input = self.driver.find_element(By.ID, "postal-code")

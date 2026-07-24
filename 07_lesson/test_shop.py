@@ -6,14 +6,14 @@ from selenium.webdriver.support.wait import WebDriverWait
 from login_page import LoginPage
 from inventory_page import InventoryPage
 from cart_page import CartPage
-
+from checkout_page import CheckoutPage
 
 def test_checkout_flow(driver):
     # 1. Инициализация страниц
     login_page = LoginPage(driver)
     inventory_page = InventoryPage(driver)
     cart_page = CartPage(driver)  # Добавляем страницу корзины
-
+    checkout_page = CheckoutPage (driver)
     # === КРИТИЧЕСКИ ВАЖНО: Сброс состояния ===
     driver.get("https://www.saucedemo.com/")
     login_page.login("standard_user", "secret_sauce")
@@ -63,3 +63,7 @@ def test_checkout_flow(driver):
     cart_items = cart_page.get_cart_items()
     assert len(cart_items) == len(items_to_add), "Количество товаров в корзине не совпадает с ожидаемым"
     print("[OK] Все товары успешно добавлены в корзину")
+
+    checkout_page.fill_form("Диляра","Антонова","422550")
+    total = checkout_page.get_total_price()
+    assert "58.29" in total
